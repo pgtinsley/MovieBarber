@@ -1,0 +1,5 @@
+Flask>=3.0,<4
+gunicorn>=23,<24
+yt-dlp>=2025.1.15
+faster-whisper>=1.1,<2
+Pillow>=10,<13

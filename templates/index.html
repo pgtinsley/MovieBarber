@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <title>MovieBarber — find the line, cut the clip</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="MovieBarber home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>MovieBarber</span>
+      </a>
+      <div class="system-status" id="systemStatus"><span></span> Checking studio</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Dialogue-driven clip finder</p>
+        <h1>Find the line.<br /><em>Cut the moment.</em></h1>
+        <p class="lede">Describe a movie scene, choose a YouTube result, and MovieBarber finds the exact spoken moment for you.</p>
+
+        <form id="searchForm" class="search-composer">
+          <label for="sceneQuery">What are you looking for?</label>
+          <div class="input-row">
+            <textarea id="sceneQuery" rows="2" maxlength="300" placeholder='Try “The Dark Knight — why so serious scene”' required></textarea>
+            <button type="button" class="mic-button" id="micButton" aria-label="Describe by voice" title="Describe by voice">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v6a3.5 3.5 0 0 0 3.5 3.5Z"/><path d="M5.5 11.5v.5a6.5 6.5 0 0 0 13 0v-.5M12 18.5V22M9 22h6"/></svg>
+              <span class="mic-pulse"></span>
+            </button>
+          </div>
+          <div class="composer-footer">
+            <p id="voiceHint">Type a description or use your microphone</p>
+            <button class="primary-button" type="submit"><span>Search YouTube</span><b>↗</b></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="workspace hidden" id="resultsSection">
+        <div class="section-heading">
+          <div><span class="step-number">01</span><h2>Choose the source</h2></div>
+          <p id="resultSummary">Select the clip that looks closest to your scene.</p>
+        </div>
+        <div id="resultsGrid" class="results-grid"></div>
+      </section>
+
+      <section class="workspace hidden" id="quoteSection">
+        <div class="section-heading">
+          <div><span class="step-number">02</span><h2>Pinpoint the dialogue</h2></div>
+          <p>For best results, enter words actually spoken in the scene.</p>
+        </div>
+        <div class="selected-source" id="selectedSource"></div>
+        <form id="analyzeForm" class="quote-panel">
+          <label for="quoteInput">Spoken quote to locate</label>
+          <div class="quote-row">
+            <input id="quoteInput" maxlength="500" placeholder='e.g. “Why so serious?”' required />
+            <button type="submit" class="primary-button"><span>Download &amp; locate</span><b>→</b></button>
+          </div>
+          <p>The first run downloads the speech model. Processing stays on this machine.</p>
+        </form>
+      </section>
+
+      <section class="workspace hidden" id="progressSection">
+        <div class="processing-card">
+          <div class="processing-reel"><span></span><span></span><span></span><span></span></div>
+          <div class="processing-copy">
+            <p class="eyebrow">In the cutting room</p>
+            <h2 id="progressStage">Preparing the source</h2>
+            <div class="progress-track"><i id="progressBar"></i></div>
+            <p id="progressValue">0%</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace hidden" id="editorSection">
+        <div class="section-heading">
+          <div><span class="step-number">03</span><h2>Make the cut</h2></div>
+          <p>Review the match, adjust the handles, and add your own caption.</p>
+        </div>
+        <div class="editor-grid">
+          <div class="preview-panel">
+            <video id="sourceVideo" controls playsinline></video>
+            <div class="timeline-readout"><span id="currentTime">00:00.000</span><span id="durationReadout">00:00.000</span></div>
+          </div>
+          <div class="controls-panel">
+            <div>
+              <label>Best dialogue matches</label>
+              <div id="matchesList" class="matches-list"></div>
+            </div>
+            <div class="time-grid">
+              <label>Start <input type="number" id="startInput" min="0" step="0.001" /></label>
+              <label>End <input type="number" id="endInput" min="0" step="0.001" /></label>
+            </div>
+            <div>
+              <label for="overlayInput">Text overlay <span>optional</span></label>
+              <textarea id="overlayInput" rows="3" maxlength="600" placeholder="Write any text—not necessarily the spoken quote"></textarea>
+            </div>
+            <div>
+              <label for="positionInput">Text position</label>
+              <select id="positionInput"><option value="bottom">Bottom</option><option value="middle">Middle</option><option value="top">Top</option></select>
+            </div>
+            <button id="exportButton" class="primary-button full" type="button"><span>Render shareable clip</span><b>↓</b></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace hidden" id="finishedSection">
+        <div class="finished-card">
+          <div class="finished-copy">
+            <p class="eyebrow">Fresh from the edit</p>
+            <h2>Your clip is ready.</h2>
+            <p>Preview the final text treatment, then download the MP4.</p>
+            <a id="downloadButton" class="primary-button" href="#" download><span>Download clip</span><b>↓</b></a>
+          </div>
+          <video id="finishedVideo" controls playsinline></video>
+        </div>
+      </section>
+
+      <div class="toast hidden" id="toast" role="alert"></div>
+    </main>
+
+    <footer><span>MovieBarber / local studio</span><span>Use only video you have permission to download and edit.</span></footer>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
